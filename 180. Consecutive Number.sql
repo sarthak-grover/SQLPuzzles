@@ -22,6 +22,7 @@ consecutively for at least three times.
 
 
 -- Step 1: Create the Logs table
+DROP TABLE IF EXISTS temp_puzz_180_Consecutive
 CREATE TABLE temp_puzz_180_Consecutive (
     Id INT,
     Num INT
@@ -42,4 +43,4 @@ INSERT INTO temp_puzz_180_Consecutive (Id, Num) VALUES
 SELECT DISTINCT one.Num FROM temp_puzz_180_Consecutive one
 JOIN temp_puzz_180_Consecutive two ON one.Id = two.id - 1
 JOIN temp_puzz_180_Consecutive three ON one.Id = three.id - 2
-WHERE one.Num = two.Num and two.Num = three.Num
+WHERE one.Num = two.Num and one.Num = three.Num
