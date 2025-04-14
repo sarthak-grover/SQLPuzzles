@@ -1,0 +1,27 @@
+
+DROP TABLE IF EXISTS temp_570_Manager
+
+CREATE TABLE temp_570_Manager (
+    Id INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Department VARCHAR(50),
+    ManagerId INT
+);
+
+
+INSERT INTO temp_570_Manager (Id, Name, Department, ManagerId) VALUES
+(101, 'John', 'A', NULL),
+(102, 'Dan', 'A', 101),
+(103, 'James', 'A', 101),
+(104, 'Amy', 'A', 101),
+(105, 'Anne', 'A', 101),
+(106, 'Ron', 'B', 101);
+
+;WITH UPP_CTE AS (
+SELECT ManagerId , COUNT(*) AS Count FROM temp_570_Manager 
+GROUP BY ManagerId
+HAVING COUNT(*) >= 5
+)
+
+SELECT temp_570_Manager.Name FROM UPP_CTE
+JOIN temp_570_Manager ON UPP_CTE.ManagerId = Id
